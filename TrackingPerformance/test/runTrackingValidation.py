@@ -89,8 +89,9 @@ DEFAULT_IDEA_COMPACT_FILE = os.path.join(
 
 parser.add_argument(
     "--inputFile",
+    nargs="+",
     required=True,
-    help="Input EDM4hep ROOT file",
+    help="Input EDM4hep ROOT file(s)",
 )
 
 parser.add_argument(
@@ -736,7 +737,7 @@ if args.runValidation:
     val.OutputFile = args.validationFile
     val.Mode = args.mode
 
-    val.Bz = 2.0
+    val.Bz = 3.0 #changed from 2 to 3
     val.RefPointX = 0.0
     val.RefPointY = 0.0
     val.RefPointZ = 0.0

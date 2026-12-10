@@ -41,64 +41,64 @@ PCAInfoHelper PCAInfo_mm(float x, float y, float z, float px, float py, float pz
                          float refY, float Bz) {
   PCAInfoHelper out;
 
-  const float pt = std::sqrt(px * px + py * py);
-  if (pt == 0.f)
+  const double pt = std::sqrt(double(px) * px + double(py) * py);
+  if (pt == 0.0)
     return out;
   if (chargeSign == 0)
     chargeSign = 1;
-  if (Bz == 0.f)
+  if (Bz == 0.0)
     return out;
 
-  const float R = pt / (0.3f * std::abs(chargeSign) * Bz) * 1000.f;
+  const double R = pt / (0.30 * std::abs(chargeSign) * Bz) * 1000.0;
 
-  const float tx = px / pt;
-  const float ty = py / pt;
+  const double tx = px / pt;
+  const double ty = py / pt;
 
-  const float nx = float(chargeSign) * ty;
-  const float ny = float(chargeSign) * (-tx);
+  const double nx = double(chargeSign) * ty;
+  const double ny = double(chargeSign) * (-tx);
 
-  const float xc = x + R * nx;
-  const float yc = y + R * ny;
+  const double xc = x + R * nx;
+  const double yc = y + R * ny;
 
-  const float vx = refX - xc;
-  const float vy = refY - yc;
-  const float vxy = std::sqrt(vx * vx + vy * vy);
-  if (vxy == 0.f)
+  const double vx = refX - xc;
+  const double vy = refY - yc;
+  const double vxy = std::sqrt(vx * vx + vy * vy);
+  if (vxy == 0.0)
     return out;
 
-  const float ux = vx / vxy;
-  const float uy = vy / vxy;
+  const double ux = vx / vxy;
+  const double uy = vy / vxy;
 
-  const float pcaX = xc + R * ux;
-  const float pcaY = yc + R * uy;
+  const double pcaX = xc + R * ux;
+  const double pcaY = yc + R * uy;
 
-  const float rx = pcaX - xc;
-  const float ry = pcaY - yc;
+  const double rx = pcaX - xc;
+  const double ry = pcaY - yc;
 
   const int sign = (chargeSign > 0) ? 1 : -1;
-  float tanX = -sign * ry;
-  float tanY = sign * rx;
+  double tanX = -sign * ry;
+  double tanY = sign * rx;
 
-  const float tnorm = std::sqrt(tanX * tanX + tanY * tanY);
-  if (tnorm == 0.f)
+  const double tnorm = std::sqrt(tanX * tanX + tanY * tanY);
+  if (tnorm == 0.0)
     return out;
 
   tanX /= tnorm;
   tanY /= tnorm;
 
-  const float phi0 = std::atan2(tanY, tanX);
+  const double phi0 = std::atan2(tanY, tanX);
 
-  const float pR = pt;
-  const float pZ = pz;
-  const float R0 = std::sqrt(x * x + y * y);
-  const float Z0 = z;
+  const double pR = pt;
+  const double pZ = pz;
+  const double R0 = std::sqrt(x * x + y * y);
+  const double Z0 = z;
 
-  const float denom = (pR * pR + pZ * pZ);
-  if (denom == 0.f)
+  const double denom = (pR * pR + pZ * pZ);
+  if (denom == 0.0)
     return out;
 
-  const float tPCA = -(R0 * pR + Z0 * pZ) / denom;
-  const float ZPCA = Z0 + pZ * tPCA;
+  const double tPCA = -(R0 * pR + Z0 * pZ) / denom;
+  const double ZPCA = Z0 + pZ * tPCA;
 
   out.pcaX = pcaX;
   out.pcaY = pcaY;
